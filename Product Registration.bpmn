@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="1921008" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ea0e7cd" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_0zp4qyw" name="Product Registration">
+    <bpmn:extensionElements />
     <bpmn:participant id="Participant_0oki0eu" name="Marketplace Product Listing Process" processRef="Process_0moi5o3" />
     <bpmn:participant id="Participant_144tysd" name="Organic Certification Service" processRef="Process_06y3by0" />
     <bpmn:messageFlow id="Flow_174pjwk" name="Certification Verification Request" sourceRef="Activity_1vda5is" targetRef="Participant_144tysd" />
@@ -16,16 +17,16 @@
       </bpmn:lane>
       <bpmn:lane id="Lane_05rs8g8" name="Marketplace System">
         <bpmn:flowNodeRef>Activity_1vda5is</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_1058w5z</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1pck7oj</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0vurh5t</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1x8qlse</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0dmhuls</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_14obebb</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0jbvl7c</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_17euk4s</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_06055s9</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0fyfj8m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_17euk4s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1058w5z</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_1" name="Product Listing Requested">
@@ -52,17 +53,12 @@
         <zeebe:userTask />
         <zeebe:formDefinition formId="Form_1jj2m3p" />
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#34;organicClaimed&#34;:true,&#34;productName&#34;:&#34;Heritage Tomatoes&#34;,&#34;description&#34;:&#34;Freshly harvested carrots&#34;,&#34;category&#34;:null,&#34;price&#34;:3.5,&#34;quantity&#34;:40,&#34;availableFrom&#34;:&#34;2026-11-01&#34;,&#34;availableUntil&#34;:&#34;2026-12-31&#34;,&#34;farmOrigin&#34;:&#34;Somerset&#34;,&#34;harvestDate&#34;:null,&#34;bestBefore&#34;:null,&#34;allergens&#34;:&#34;&#34;,&#34;certificationNumber&#34;:&#34;ORG-12345&#34;}" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#34;organicClaimed&#34;:false,&#34;productName&#34;:&#34;Organic Carrots&#34;,&#34;description&#34;:&#34;Freshly harvested carrots&#34;,&#34;category&#34;:null,&#34;price&#34;:3.5,&#34;quantity&#34;:40,&#34;availableFrom&#34;:&#34;2026-11-01&#34;,&#34;availableUntil&#34;:&#34;2026-12-31&#34;,&#34;farmOrigin&#34;:&#34;Somerset&#34;,&#34;harvestDate&#34;:null,&#34;bestBefore&#34;:null,&#34;allergens&#34;:&#34;&#34;,&#34;certificationNumber&#34;:&#34;ORG-12345&#34;}" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0wmijih</bpmn:incoming>
       <bpmn:outgoing>Flow_1ejaxsf</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_1058w5z" name="Product Details Valid?">
-      <bpmn:incoming>Flow_0cbk66j</bpmn:incoming>
-      <bpmn:outgoing>Flow_05z4d5b</bpmn:outgoing>
-      <bpmn:outgoing>Flow_11jwnv6</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
     <bpmn:userTask id="Activity_0h9neew" name="Correct Certification Details">
       <bpmn:extensionElements>
         <zeebe:userTask />
@@ -104,14 +100,12 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_10bdzzs" sourceRef="Activity_0h9neew" targetRef="Activity_1vda5is" />
     <bpmn:sequenceFlow id="Flow_1mygas1" sourceRef="Activity_1vda5is" targetRef="Gateway_14obebb" />
-    <bpmn:sequenceFlow id="Flow_11jwnv6" name="No" sourceRef="Gateway_1058w5z" targetRef="Activity_1s8l31h">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productValid = false</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11jwnv6" name="No" sourceRef="Gateway_1058w5z" targetRef="Activity_1s8l31h" />
     <bpmn:sequenceFlow id="Flow_0u28z7s" sourceRef="Activity_1s8l31h" targetRef="Activity_17euk4s" />
     <bpmn:sequenceFlow id="Flow_1ejaxsf" sourceRef="Activity_0zax1ci" targetRef="Activity_17euk4s" />
     <bpmn:sequenceFlow id="Flow_0cbk66j" sourceRef="Activity_17euk4s" targetRef="Gateway_1058w5z" />
     <bpmn:sequenceFlow id="Flow_05z4d5b" name="Yes" sourceRef="Gateway_1058w5z" targetRef="Gateway_0dmhuls">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productValid = true</bpmn:conditionExpression>
+      <bpmn:extensionElements />
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_053i3p0" name="No" sourceRef="Gateway_14obebb" targetRef="Activity_0h9neew">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=certificationValid = false</bpmn:conditionExpression>
@@ -126,14 +120,6 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_02pkh0p" sourceRef="Activity_0fyfj8m" targetRef="Event_1x8qlse" />
     <bpmn:sequenceFlow id="Flow_01cayte" sourceRef="Event_0jbvl7c" targetRef="Activity_06055s9" />
-    <bpmn:scriptTask id="Activity_17euk4s" name="Validate Product Information">
-      <bpmn:extensionElements>
-        <zeebe:script expression="=price &#62; 0 and quantity &#62;= 0 and date(availableUntil) &#62;= date(availableFrom) and (organicClaimed = false or certificationNumber != null)" resultVariable="productValid" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0u28z7s</bpmn:incoming>
-      <bpmn:incoming>Flow_1ejaxsf</bpmn:incoming>
-      <bpmn:outgoing>Flow_0cbk66j</bpmn:outgoing>
-    </bpmn:scriptTask>
     <bpmn:scriptTask id="Activity_06055s9" name="Record Pending Verification">
       <bpmn:extensionElements>
         <zeebe:script expression="=&#34;PENDING_VERIFICATION&#34;" resultVariable="productStatus" />
@@ -149,9 +135,23 @@
       <bpmn:incoming>Flow_020oi42</bpmn:incoming>
       <bpmn:outgoing>Flow_02pkh0p</bpmn:outgoing>
     </bpmn:scriptTask>
+    <bpmn:scriptTask id="Activity_17euk4s" name="Validate Product Information">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=productName != null&#10;and productName != &#34;&#34;&#10;and description != null&#10;and description != &#34;&#34;&#10;and price != null&#10;and price &#62; 0&#10;and quantity != null&#10;and quantity &#62;= 0&#10;and category != null&#10;and farmOrigin != null" resultVariable="isValid" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0u28z7s</bpmn:incoming>
+      <bpmn:incoming>Flow_1ejaxsf</bpmn:incoming>
+      <bpmn:outgoing>Flow_0cbk66j</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:parallelGateway id="Gateway_1058w5z" name="Product Details Valid?">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_0cbk66j</bpmn:incoming>
+      <bpmn:outgoing>Flow_11jwnv6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05z4d5b</bpmn:outgoing>
+    </bpmn:parallelGateway>
   </bpmn:process>
   <bpmn:process id="Process_06y3by0" isExecutable="false" />
-  <bpmn:error id="Error_1n83990" name="Verification Unavailable" errorCode="VERIFICATION_UNAVAILABLE" />
+  <bpmn:error id="Error_1n83990" name="Verification Unavailable" errorCode="CERTIFICATION_SERVICE_UNAVAILABLE" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0zp4qyw">
       <bpmndi:BPMNShape id="Participant_0oki0eu_di" bpmnElement="Participant_0oki0eu" isHorizontal="true">
@@ -184,12 +184,6 @@
         <dc:Bounds x="330" y="150" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_12ye2ud_di" bpmnElement="Gateway_1058w5z" isMarkerVisible="true">
-        <dc:Bounds x="575" y="415" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="635" y="426" width="75" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ke9vl7_di" bpmnElement="Activity_0h9neew">
         <dc:Bounds x="820" y="150" width="100" height="80" />
         <bpmndi:BPMNLabel />
@@ -221,14 +215,20 @@
           <dc:Bounds x="1182" y="366.5" width="76" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0q50r53_di" bpmnElement="Activity_17euk4s">
-        <dc:Bounds x="330" y="400" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1vnlzk0_di" bpmnElement="Activity_06055s9">
         <dc:Bounds x="990" y="360" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1jedmfc_di" bpmnElement="Activity_0fyfj8m">
         <dc:Bounds x="1290" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0evu47y_di" bpmnElement="Activity_17euk4s">
+        <dc:Bounds x="330" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1idn2nx_di" bpmnElement="Gateway_1058w5z">
+        <dc:Bounds x="575" y="415" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="426" width="75" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1fibtcj_di" bpmnElement="Event_0jbvl7c">
         <dc:Bounds x="902" y="382" width="36" height="36" />
