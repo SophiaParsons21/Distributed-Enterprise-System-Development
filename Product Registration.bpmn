@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ea0e7cd" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ffa5534" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_0zp4qyw" name="Product Registration">
     <bpmn:extensionElements />
     <bpmn:participant id="Participant_0oki0eu" name="Marketplace Product Listing Process" processRef="Process_0moi5o3" />
@@ -100,12 +100,15 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_10bdzzs" sourceRef="Activity_0h9neew" targetRef="Activity_1vda5is" />
     <bpmn:sequenceFlow id="Flow_1mygas1" sourceRef="Activity_1vda5is" targetRef="Gateway_14obebb" />
-    <bpmn:sequenceFlow id="Flow_11jwnv6" name="No" sourceRef="Gateway_1058w5z" targetRef="Activity_1s8l31h" />
+    <bpmn:sequenceFlow id="Flow_11jwnv6" name="No" sourceRef="Gateway_1058w5z" targetRef="Activity_1s8l31h">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isValid = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0u28z7s" sourceRef="Activity_1s8l31h" targetRef="Activity_17euk4s" />
     <bpmn:sequenceFlow id="Flow_1ejaxsf" sourceRef="Activity_0zax1ci" targetRef="Activity_17euk4s" />
     <bpmn:sequenceFlow id="Flow_0cbk66j" sourceRef="Activity_17euk4s" targetRef="Gateway_1058w5z" />
     <bpmn:sequenceFlow id="Flow_05z4d5b" name="Yes" sourceRef="Gateway_1058w5z" targetRef="Gateway_0dmhuls">
       <bpmn:extensionElements />
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isValid = true</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_053i3p0" name="No" sourceRef="Gateway_14obebb" targetRef="Activity_0h9neew">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=certificationValid = false</bpmn:conditionExpression>
@@ -143,12 +146,11 @@
       <bpmn:incoming>Flow_1ejaxsf</bpmn:incoming>
       <bpmn:outgoing>Flow_0cbk66j</bpmn:outgoing>
     </bpmn:scriptTask>
-    <bpmn:parallelGateway id="Gateway_1058w5z" name="Product Details Valid?">
-      <bpmn:extensionElements />
+    <bpmn:exclusiveGateway id="Gateway_1058w5z" name="Product Details Valid?">
       <bpmn:incoming>Flow_0cbk66j</bpmn:incoming>
       <bpmn:outgoing>Flow_11jwnv6</bpmn:outgoing>
       <bpmn:outgoing>Flow_05z4d5b</bpmn:outgoing>
-    </bpmn:parallelGateway>
+    </bpmn:exclusiveGateway>
   </bpmn:process>
   <bpmn:process id="Process_06y3by0" isExecutable="false" />
   <bpmn:error id="Error_1n83990" name="Verification Unavailable" errorCode="CERTIFICATION_SERVICE_UNAVAILABLE" />
@@ -158,11 +160,11 @@
         <dc:Bounds x="160" y="80" width="1390" height="630" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_05rs8g8_di" bpmnElement="Lane_05rs8g8" isHorizontal="true">
+      <bpmndi:BPMNShape id="Lane_05rs8g8_di" bpmnElement="Lane_05rs8g8" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
         <dc:Bounds x="190" y="290" width="1360" height="420" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_08bohpb_di" bpmnElement="Lane_08bohpb" isHorizontal="true">
+      <bpmndi:BPMNShape id="Lane_08bohpb_di" bpmnElement="Lane_08bohpb" isHorizontal="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
         <dc:Bounds x="190" y="80" width="1360" height="210" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
@@ -224,7 +226,7 @@
       <bpmndi:BPMNShape id="Activity_0evu47y_di" bpmnElement="Activity_17euk4s">
         <dc:Bounds x="330" y="400" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_1idn2nx_di" bpmnElement="Gateway_1058w5z">
+      <bpmndi:BPMNShape id="Gateway_0s3njkp_di" bpmnElement="Gateway_1058w5z" isMarkerVisible="true">
         <dc:Bounds x="575" y="415" width="50" height="50" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="635" y="426" width="75" height="27" />
@@ -325,22 +327,22 @@
         <di:waypoint x="938" y="400" />
         <di:waypoint x="990" y="400" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Participant_144tysd_di" bpmnElement="Participant_144tysd" isHorizontal="true">
-        <dc:Bounds x="160" y="840" width="1390" height="190" />
+      <bpmndi:BPMNShape id="Participant_144tysd_di" bpmnElement="Participant_144tysd" isHorizontal="true" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="160" y="830" width="1390" height="190" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_174pjwk_di" bpmnElement="Flow_174pjwk">
         <di:waypoint x="870" y="480" />
-        <di:waypoint x="870" y="840" />
+        <di:waypoint x="870" y="830" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="783" y="730" width="94" height="40" />
+          <dc:Bounds x="783" y="723" width="94" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_15wm9hn_di" bpmnElement="Flow_15wm9hn">
-        <di:waypoint x="900" y="840" />
+        <di:waypoint x="900" y="830" />
         <di:waypoint x="900" y="480" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="900" y="730" width="80" height="40" />
+          <dc:Bounds x="900" y="723" width="80" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
